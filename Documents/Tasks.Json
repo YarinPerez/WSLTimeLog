@@ -1,0 +1,42 @@
+{
+"timestamp_writer": {
+"program_name": "Timestamp Writer",
+"script_name": "timestamp_writer.sh",
+"functional_tasks": [
+"Create a new file named timestamp_writer.sh.",
+"Add the shebang #!/bin/bash to the top of the file to specify the interpreter.",
+"Create an infinite while loop to ensure the script runs continuously.",
+"Inside the loop, get the current timestamp and store it in a variable. The format should be YYYY-MM-DD HH:MM:SS.",
+"Use echo to print the timestamp to the terminal.",
+"Use the >> append operator to add the timestamp to a file named timestamps.log.",
+"Use the sleep command to pause the script for 10 seconds before the next iteration of the loop."
+],
+"operational_tasks": [
+"Make the script executable using the command chmod +x timestamp_writer.sh."
+]
+},
+"log_reader": {
+"program_name": "Log Reader",
+"script_name": "log_reader.sh",
+"functional_tasks": [
+"Create a new file named log_reader.sh.",
+"Add the shebang #!/bin/bash to the top of the file.",
+"Create an infinite while loop to ensure the script runs continuously.",
+"Implement a check to see if the timestamps.log file exists. If it does not, the script should wait for it.",
+"Once the file exists, use the tail command with the -n 1 flag to read only the last line of timestamps.log.",
+"Use echo to print the last line read from the log file to the terminal.",
+"Use the sleep command to pause the script for 7 seconds before the next iteration of the loop."
+],
+"operational_tasks": [
+"Make the script executable using the command chmod +x log_reader.sh."
+]
+},
+"testing_and_execution": {
+"tasks": [
+"Open two separate terminal windows.",
+"In the first terminal, run the Timestamp Writer script: ./timestamp_writer.sh.",
+"In the second terminal, run the Log Reader script: ./log_reader.sh.",
+"Verify that both programs are running and that the output in each terminal is correct and reflects the different intervals."
+]
+}
+}

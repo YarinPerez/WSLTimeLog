@@ -1,0 +1,35 @@
+﻿Product Requirements Document: Timestamp Logger
+1. Introduction
+This document outlines the requirements for a simple command-line application composed of two independent programs. The purpose of this application is to demonstrate inter-program communication through a shared log file. The application will be developed for a WSL (Windows Subsystem for Linux) Bash environment.
+2. Objective
+The primary objective is to create two distinct, asynchronous Bash scripts:
+* Timestamp Writer: A writer script that logs the current timestamp to both the terminal and a file at a regular interval.
+* Log Reader: A reader script that monitors the log file and prints the most recent timestamp to the terminal at a different, regular interval.
+3. Functional Requirements
+3.1. Timestamp Writer
+* Platform: The program must be a Bash script runnable within a WSL environment.
+* Execution Loop: The program must execute its core logic in a continuous loop.
+* Interval: The loop's execution interval must be precisely 10 seconds.
+* Timestamp Format: The timestamp written should be in a clear, human-readable format, for example: YYYY-MM-DD HH:MM:SS.
+* Output to Terminal: The current timestamp must be printed directly to the terminal's standard output.
+* Output to Log File: The same timestamp must be appended to a dedicated log file.
+* Log File Specification:
+   * Name: The log file must be named timestamps.log.
+   * Mode: The program must append new timestamps to the end of the file, never overwriting previous entries.
+3.2. Log Reader
+* Platform: The program must be a Bash script runnable within a WSL environment.
+* Execution Loop: The program must execute its core logic in a continuous loop.
+* Interval: The loop's execution interval must be precisely 7 seconds.
+* Input from Log File: The program must read from the timestamps.log file created by the Timestamp Writer.
+* Read Logic: The program must read only the last line of the log file. It should not read or process the entire file.
+* Output to Terminal: The last line read from the log file must be printed directly to the terminal's standard output.
+4. Non-Functional Requirements
+* Concurrency: Both programs must be able to run simultaneously and independently without causing race conditions or file access issues.
+* Error Handling: The programs should handle basic errors gracefully. For example, if the Log Reader is started before the Timestamp Writer, it should wait for the timestamps.log file to be created and not crash.
+* Resource Management: The scripts should be lightweight and not consume excessive CPU or memory resources.
+5. User Stories
+* As a user, I want to run the timestamp writer script so that a log of timestamps is continuously created.
+* As a user, I want to see the timestamps appear in my terminal as they are logged so I can monitor the writer program.
+* As a user, I want to run the log reader script so that it reads the latest timestamp from the file.
+* As a user, I want to see the latest timestamp from the file printed to my terminal so I can confirm the reader program is working.
+* As a user, I want to see both programs running at the same time so I can observe the different update intervals.
